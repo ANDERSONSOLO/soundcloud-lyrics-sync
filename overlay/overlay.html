@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;"
+    />
+    <title>SoundCloud Lyrics</title>
+    <link rel="stylesheet" href="overlay.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div class="dragbar" id="dragbar">
+        <div class="brand"><span class="dot"></span><span>SC Lyrics</span></div>
+        <div class="hint">Alt+Shift+L — закрепить</div>
+        <div class="win-btns">
+          <button id="btn-lock" class="icon-btn" title="Закрепить и не мешать мыши">
+            Закрепить
+          </button>
+          <button id="btn-hide" class="icon-btn" title="Скрыть">—</button>
+          <button id="btn-quit" class="icon-btn" title="Выход">×</button>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="song" id="song">Ожидание SoundCloud…</div>
+        <div class="artist" id="artist"></div>
+      </div>
+
+      <div class="lyrics" id="lyrics">
+        <div class="placeholder">Запусти SoundCloud и включи трек.</div>
+      </div>
+
+      <div class="controls">
+        <div class="row">
+          <button class="ctrl-btn" data-act="offset-down">−0.5s</button>
+          <span class="offset" id="offset">+0.0s</span>
+          <button class="ctrl-btn" data-act="offset-up">+0.5s</button>
+          <button class="ctrl-btn" data-act="offset-reset">сброс</button>
+        </div>
+        <div class="row">
+          <button class="ctrl-btn" data-act="font-down">A−</button>
+          <button class="ctrl-btn" data-act="font-up">A+</button>
+          <label class="opacity">
+            <span>Фон</span>
+            <input type="range" id="opacity" min="5" max="95" step="1" />
+          </label>
+        </div>
+        <div class="row fb-row">
+          <span class="fb-q" id="fb-q">Та песня?</span>
+          <button class="ctrl-btn" data-act="fb-good" title="Запомнить и учиться на этом">👍 Да</button>
+          <button class="ctrl-btn" data-act="fb-bad" title="Это не она — найти другую">👎 Нет</button>
+          <button class="ctrl-btn" data-act="fb-link" title="Вставить ссылку на Genius правильной песни">🔗</button>
+        </div>
+        <div class="row fb-linkrow" id="fb-linkrow" hidden>
+          <input
+            class="fb-input"
+            id="fb-url"
+            type="url"
+            placeholder="https://genius.com/...-lyrics"
+            autocomplete="off"
+          />
+          <button class="ctrl-btn" data-act="fb-link-ok">OK</button>
+        </div>
+        <div class="fb-hint" id="fb-hint" hidden></div>
+        <div class="status" id="status">Готово</div>
+      </div>
+    </div>
+
+    <script src="overlay.js"></script>
+  </body>
+</html>

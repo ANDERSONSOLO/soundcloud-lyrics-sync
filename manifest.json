@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "SoundCloud Lyrics Sync",
+  "version": "1.3.0",
+  "description": "Улучшенный поиск и проверка текстов SoundCloud: Genius + LRCLIB, обучаемое ранжирование и автопрокрутка.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://soundcloud.com/*",
+    "https://*.soundcloud.com/*",
+    "https://genius.com/*",
+    "https://*.genius.com/*",
+    "https://lrclib.net/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SoundCloud Lyrics Sync"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://soundcloud.com/*",
+        "https://*.soundcloud.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

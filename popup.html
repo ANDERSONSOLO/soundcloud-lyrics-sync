@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoundCloud Lyrics Sync</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <span class="dot"></span>
+      <span class="title">SC Lyrics</span>
+      <span class="ver">1.3.0</span>
+    </div>
+
+    <div class="card">
+      <div class="label">Сейчас играет</div>
+      <div class="song" id="song">—</div>
+      <div class="artist" id="artist"></div>
+      <div class="badge" id="badge">—</div>
+    </div>
+
+    <label class="switch">
+      <input type="checkbox" id="enabled">
+      <span>Показывать панель</span>
+    </label>
+
+    <label class="switch">
+      <input type="checkbox" id="autoScroll">
+      <span>Автопрокрутка</span>
+    </label>
+
+    <div class="row">
+      <span class="label">Размер текста</span>
+      <span class="val" id="fontVal">16px</span>
+    </div>
+    <input type="range" id="fontSize" min="11" max="28" step="1">
+
+    <div class="actions">
+      <button id="reload" class="btn primary">Обновить текст</button>
+      <button id="genius" class="btn">Genius</button>
+    </div>
+
+    <div class="manual">
+      <div class="label">Своя ссылка Genius (если автопоиск ошибся)</div>
+      <div class="manual-row">
+        <input type="url" id="geniusUrl" placeholder="https://genius.com/...-lyrics" autocomplete="off">
+        <button id="loadUrl" class="btn small">OK</button>
+      </div>
+    </div>
+
+    <div class="manual">
+      <div class="label">Обучение</div>
+      <div class="manual-row">
+        <div class="hint" id="brain" style="flex:1;margin:0;text-align:left">—</div>
+        <button id="brainReset" class="btn small" title="Забыть всё, чему научился">Сброс</button>
+      </div>
+    </div>
+
+    <div class="hint" id="hint">Открой SoundCloud и включи трек.</div>
+    <div class="foot">
+      Alt+L — панель в браузере · start-overlay.bat — оверлей<br>
+      Alt+Shift+L — редактировать оверлей · Alt+Shift+H — скрыть
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

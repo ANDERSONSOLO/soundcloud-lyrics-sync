@@ -1,0 +1,13 @@
+{
+  "name": "sc-lyrics-overlay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Always-on-top semi-transparent lyrics overlay for SoundCloud",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

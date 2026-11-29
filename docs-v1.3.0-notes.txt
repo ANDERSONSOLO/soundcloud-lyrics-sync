@@ -1,0 +1,25 @@
+SoundCloud Lyrics Sync — v1.3.0
+
+WHAT'S NEW
+- Wider Genius discovery: up to 10 search queries and 10 results per query.
+- Query expansion now includes additional title/artist hypotheses and transliteration of Cyrillic titles.
+- More candidate pages are checked before the search gives up.
+- LRCLIB fallback checks a few more candidate queries while retaining title/artist matching.
+- Neural ranker remains 17-32-16-1 (1,121 trainable parameters). The saved v1.2.0 brain format is intentionally preserved.
+- Training replay buffer increased to 1,800 examples; training uses a smaller, safer learning step and bounded gradients.
+- Popup shows architecture, parameter count, feedback count, stored examples and remembered songs.
+
+UPDATING FROM v1.2.0 WITHOUT LOSING TRAINING
+1. Make a backup copy of your current v1.2.0 folder.
+2. Keep the existing unpacked extension entry in chrome://extensions (do not remove it).
+3. Replace the files inside the SAME folder that Chrome currently loads with the files from this archive.
+4. Open chrome://extensions and press the Reload button on SoundCloud Lyrics Sync.
+5. Reopen SoundCloud. The extension's chrome.storage.local data, including scBrain, scSamples, scMemory and scRejected, stays associated with the existing extension ID.
+
+IMPORTANT
+- Do not click the in-app "Сброс" button; it intentionally clears learned data.
+- If you load v1.3.0 from a different folder as a brand-new unpacked extension, Chrome may assign a different extension ID and it will not see v1.2.0's local training data.
+- Search quality depends on source coverage and metadata quality. This version improves candidate discovery and ranking, but cannot guarantee a correct lyric for every obscure or unreleased track.
+
+TESTS
+Run `node --test tests/*.test.js` from this folder. The included suite has 26 passing tests.

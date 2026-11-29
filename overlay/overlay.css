@@ -1,0 +1,354 @@
+:root {
+  --bg-alpha: 0.35;
+  --font-size: 20px;
+  --accent: #ff5500;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 10, 13, var(--bg-alpha));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.2s ease;
+}
+
+/* ----------------------------- drag bar ----------------------------- */
+
+.dragbar {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  flex: 0 0 auto;
+  padding: 0 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  cursor: grab;
+  -webkit-app-region: drag;
+}
+
+body.edit .dragbar {
+  display: flex;
+}
+
+.dragbar:active {
+  cursor: grabbing;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.dragbar .hint {
+  margin-left: auto;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.02em;
+}
+
+.win-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+
+.icon-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+#btn-lock {
+  background: rgba(255, 85, 0, 0.22);
+  border-color: rgba(255, 85, 0, 0.55);
+  color: #ffb18c;
+}
+
+#btn-lock:hover {
+  background: rgba(255, 85, 0, 0.35);
+}
+
+/* ------------------------------ track ------------------------------ */
+
+.track {
+  flex: 0 0 auto;
+  padding: 8px 14px 4px;
+}
+
+.song {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.artist {
+  margin-top: 2px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* ------------------------------ lyrics ------------------------------ */
+
+.lyrics {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px 8px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.lyrics::-webkit-scrollbar {
+  width: 7px;
+}
+
+.lyrics::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+}
+
+.line {
+  padding: 5px 12px;
+  margin: 1px 0;
+  border-radius: 10px;
+  font-size: var(--font-size);
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.42);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  white-space: pre-wrap;
+  word-break: break-word;
+  transition: color 0.18s ease, background 0.18s ease, transform 0.18s ease,
+    box-shadow 0.18s ease;
+  transform-origin: left center;
+}
+
+.line.active {
+  color: #fff;
+  background: rgba(255, 85, 0, 0.18);
+  box-shadow: inset 3px 0 0 var(--accent);
+  transform: scale(1.02);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+.line.section {
+  color: rgba(255, 154, 110, 0.8);
+  font-weight: 700;
+  font-size: calc(var(--font-size) * 0.7);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.line.section.active {
+  color: #fff;
+}
+
+.placeholder {
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.5;
+}
+
+/* ------------------------------ controls ------------------------------ */
+
+.controls {
+  display: none;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-app-region: no-drag;
+}
+
+body.edit .controls {
+  display: flex;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ctrl-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.offset {
+  min-width: 48px;
+  text-align: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.opacity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  -webkit-app-region: no-drag;
+}
+
+.opacity input[type="range"] {
+  width: 96px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.status {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- обучение: «та песня?» --- */
+
+.fb-row {
+  gap: 6px;
+}
+
+.fb-q {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fb-linkrow {
+  gap: 6px;
+}
+
+.fb-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  padding: 6px 8px;
+  outline: none;
+  -webkit-app-region: no-drag;
+}
+
+.fb-input:focus {
+  border-color: rgba(255, 85, 0, 0.7);
+}
+
+.fb-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.fb-hint {
+  font-size: 10px;
+  color: rgba(255, 180, 140, 0.85);
+  padding: 0 2px;
+}
+
+.fb-linkrow[hidden],
+.fb-hint[hidden] {
+  display: none;
+}
+
+/* В click-through режиме прячем всё, кроме текста */
+body:not(.edit) .dragbar,
+body:not(.edit) .controls {
+  display: none;
+}
